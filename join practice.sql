@@ -158,3 +158,7 @@ employees  m right join employees e on m.employeenumber = e.reportsto;
 select m.employeenumber,concat(m.firstname," " ,m.lastname) as managername , concat(e.firstname," " , e.lastname) , e.employeenumber from 
 employees  m left  join employees e on m.employeenumber = e.reportsto;
 
+
+#wasq to fetch parent name and parent age coressponding to there child name and age 
+create table family (member_id  varchar(10),name varchar(50) , age int ,parent_id varchar(10));
+
