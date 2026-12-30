@@ -137,6 +137,24 @@ select concat(firstname ,' ',lastname ) as employeename , customername from empl
 left join orders o using(customernumber) where o.customerNumber is null;
 
 # 7wasq to fetch employeename and ordervalue ? (only fetch the employee who managed any customer)
-select concat(firstname ,' ',lastname ) as employeename , quantityordered * priceeach as ordervalue from employees e inner join customers c 
 
 # 8. wasq to fetch customer who have placed any order but not made any payment yet? (# customer,orders,payments table)
+
+
+##  self join 
+
+select * from employees;
+desc employees;
+
+# wasq to fetch mangaername and ther direct repotes  empname ?
+select m.employeenumber,concat(m.firstname," " ,m.lastname) as managername , concat(e.firstname," " , e.lastname) , e.employeenumber from 
+employees  m inner join employees e on m.employeenumber = e.reportsto;
+
+# right join 
+select m.employeenumber,concat(m.firstname," " ,m.lastname) as managername , concat(e.firstname," " , e.lastname) , e.employeenumber from 
+employees  m right join employees e on m.employeenumber = e.reportsto;
+
+# left join 
+select m.employeenumber,concat(m.firstname," " ,m.lastname) as managername , concat(e.firstname," " , e.lastname) , e.employeenumber from 
+employees  m left  join employees e on m.employeenumber = e.reportsto;
+
