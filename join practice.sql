@@ -161,4 +161,12 @@ employees  m left  join employees e on m.employeenumber = e.reportsto;
 
 #wasq to fetch parent name and parent age coressponding to there child name and age 
 create table family (member_id  varchar(10),name varchar(50) , age int ,parent_id varchar(10));
+insert into family values ('F1','DAVID',4,'F5'),('F2','CAROL',10,'F5'),('F3','MICHAEL',12,'F5'),('F4','JOHNSON',36,NULL),('F5','MARYAM',40,'F6'),('F6','STEWART',70,NULL),
+('F7','ROHAN',6,'F4'),('F8','ASHA',8,'F4');
+SELECT * FROM family;
 
+select p.name,p.age,c.name,c.age from family p inner join family c on p.member_id = c.parent_id;
+
+select p.name,p.age,c.name,c.age from family p left join family c on p.member_id = c.parent_id;
+
+select p.name,p.age,c.name,c.age from family p right join family c on p.member_id = c.parent_id;
