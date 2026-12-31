@@ -26,5 +26,9 @@ select status ,count(status) as statuscount from orders group by status;
 # wasq to fetch product count and productline
 select productline , count(productcode) from products group by productLine;
 # wasq to fetch country and ther customer count from customer table
-select country ,count(customernumber)  as customercount from customers group by country 
+select country ,count(customernumber)  as customercount from customers group by country ;
 
+# wasq to fetch total ordervalues of each productlines
+select  productline , sum(quantityordered*priceeach) as ordervalues from productlines inner 
+# wasq to fetch customer and thir order count 
+# wasq to fetch employeename and their customercount
