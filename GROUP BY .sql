@@ -29,6 +29,9 @@ select productline , count(productcode) from products group by productLine;
 select country ,count(customernumber)  as customercount from customers group by country ;
 
 # wasq to fetch total ordervalues of each productlines
-select  productline , sum(quantityordered*priceeach) as ordervalues from productlines inner 
+select productline , sum(quantityordered*priceeach) as ordervalues from products inner join orderdetails using (productcode) group by productLine;
 # wasq to fetch customer and thir order count 
+select customername , count(ordernumber) from customers inner join orders using(customernumber) group by customername;
 # wasq to fetch employeename and their customercount
+select concat(firstname ,' ',lastname) as empname , count(customernumber) from customers inner join employees
+ on salesRepEmployeeNumber = employeeNumber  group by empname;
